@@ -1,0 +1,49 @@
+dataset: orders_daily
+version: "1.2"
+owner: data-platform
+description: >
+  Daily order export from the shop database, read by finance reporting and the
+  demand forecast. One row per order.
+primary_key: [order_id]
+row_count: {min: 10}
+freshness: {column: order_date, max_age_days: 2}
+allow_extra_columns: false
+columns:
+  - name: order_id
+    type: string
+    required: true
+    unique: true
+    pattern: "ORD-[0-9]{6}"
+  - name: customer_email
+    type: string
+    required: true
+    pii: true
+    pattern: "[^@\\s]+@[^@\\s]+\\.[a-z]{2,}"
+  - name: order_date
+    type: date
+    required: true
+    min: "2024-01-01"
+  - name: status
+    type: string
+    required: true
+    allowed: [placed, shipped, delivered, cancelled]
+  - name: quantity
+    type: integer
+    required: true
+    min: 1
+    max: 1000
+  - name: amount
+    type: float
+    required: true
+    min: 0
+    max: 100000
+  - name: currency
+    type: string
+    required: true
+    allowed: [INR, USD, EUR]
+  - name: discount_pct
+    type: float
+    min: 0
+    max: 60
+    severity: warn
+    description: Discounts above 60% are unusual and worth a look, but not wrong.
