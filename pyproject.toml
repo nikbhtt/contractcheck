@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contractcheck"
+version = "0.1.0"
+description = "Validate CSV, Parquet and JSON Lines files against YAML data contracts, with CI-friendly exit codes, JUnit output and breaking-change detection between contract versions."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Nikhil Bhatt"}]
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=14"]
+dev = ["pytest>=7", "pyarrow>=14"]
+
+[project.scripts]
+contractcheck = "contractcheck.cli:main"
+
+[tool.setuptools]
+packages = ["contractcheck"]
